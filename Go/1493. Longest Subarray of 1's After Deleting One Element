@@ -1,0 +1,48 @@
+/*You are given a binary array nums, you should delete one element from it.
+
+Return the size of the longest non-empty subarray containing only 1's in the resulting array. Return 0 if there is no such subarray.
+*/
+
+func longestSubarray(nums []int) int {
+    var valid int = 1 
+    for _, value := range nums{
+        valid = valid & value
+    }
+    if valid == 1 {
+        return len(nums) - 1
+    }
+
+    var zeroes int = 0
+    var curr int = 0
+    var max int = 0
+    var hi int = 0
+    var lo int = 0
+    
+    for hi < len(nums){
+        var value int = nums[hi]
+
+        if value == 1{
+            curr++
+        }else{
+            zeroes++
+        }  
+
+        if curr > max{
+            max = curr
+        }
+
+        for zeroes > 1{
+            if nums[lo] == 0{
+                zeroes--
+            }else{
+                curr--
+            }
+
+            lo++
+        }
+        hi++
+    }
+
+    return max
+
+}
